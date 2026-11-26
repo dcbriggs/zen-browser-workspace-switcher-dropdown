@@ -12,53 +12,57 @@ Zen normally shrinks the workspace icons once they run out of room, and past a c
 
 ## Compatibility
 
-Last tested on **Zen 1.23** on Linux.
+Last tested on **Zen 1.24** on Linux.
 
-This mod is pure CSS, but it overrides Zen's own workspace styling, so a Zen update can break it. See [How it works](#how-it-works) for the internals it depends on. If it breaks after an update, please open an issue with your Zen version.
+This mod is pure CSS, but it overrides Zen's own workspace styling, so a Zen update can break it.
 
 ## Installation
 
-There is currently no way to publish new mods to the Zen Mods store, so this is installed manually as a local mod.
+There are two ways to install it. **Sine is recommended**: it installs straight from this repo and picks up updates on its own. The classic method works without any extra tools.
+
+### Option A: with Sine (recommended)
+
+[Sine](https://github.com/CosmoCreeper/Sine) is a community mod manager for Zen.
+
+1. Install Sine if you haven't already, following its instructions.
+2. In Zen, open **Settings → Sine Mods**.
+3. In the box below the marketplace, enter:
+   ```
+   dcbriggs/zen-browser-workspace-switcher-dropdown
+   ```
+   and install it. Restart Zen if Sine asks you to.
+
+If you previously installed this mod the classic way, remove that copy first so the styles don't apply twice.
+
+### Option B: as a classic Zen mod
+
+You can't publish new mods to the Zen Mods store right now, so this method installs it by hand as a local mod.
 
 1. **Find your profile folder.** Open `about:support` and click **Open Folder** next to *Profile Folder*. If you use the Flatpak build, it is under `~/.var/app/app.zen_browser.zen/.zen/`.
-2. **Close Zen completely.** Zen rewrites `zen-themes.json` while running.
-3. **Create Mod Folder.** Create this folder inside your profile:
+2. **Close Zen completely.** Zen rewrites `zen-themes.json` while it's running.
+3. **Create the mod folder.** Create this folder inside your profile:
    ```
    chrome/zen-themes/18ab34db-0d6d-4126-bbd1-06e9eae4b864
    ```
-4. **Copy Mod in.** Copy `chrome.css` in this repo into the folder you just created
+4. **Copy the mod in.** Copy `chrome.css` from this repo into the folder you just created.
 5. **Back up `zen-themes.json`** in your profile folder. If Zen finds invalid JSON in this file, it resets it to empty, which removes all your installed mods.
 6. **Register the mod.** Add the entry from [`zen-themes-entry.json`](zen-themes-entry.json) at the root of this repo to the top-level object in `zen-themes.json`. With `jq`:
    ```bash
    cp zen-themes.json zen-themes.json.bak
    jq --slurpfile entry /path/to/zen-themes-entry.json '. + $entry[0]' \
-     zen-themes.json.bak >! zen-themes.json
+     zen-themes.json.bak > zen-themes.json
    ```
    Then check the result with `jq . zen-themes.json`. If it prints the file without an error, the JSON is valid.
 7. **Start Zen**, open **Settings → Zen Mods**, and **toggle Workspace Dropdown off and then on again.**
 
    This step is required. On startup, Zen loads a previously generated stylesheet (`chrome/zen-themes.css`) rather than rebuilding it, so a hand-installed mod is not applied until something triggers a rebuild. Toggling the mod does that.
 
+**Updating:** classic installs don't update automatically. To update, copy the new `chrome.css` over the old one and toggle the mod off and on again.
+
 ## Uninstalling
 
-Remove it from **Settings → Zen Mods**. This deletes the mod's folder from your profile.
-
-## Customizing
-
-The variables at the top of `chrome.css` control the main sizes and colors:
-
-| Variable | Default | Controls |
-|---|---|---|
-| `--wsd-row-height` | `30px` | Height of each row |
-| `--wsd-list-width` | `170px` | Width of the expanded list |
-| `--wsd-icon-font-size` | `14px` | Emoji size |
-| `--wsd-name-font-size` | `13px` | Name text size |
-| `--wsd-list-bg` | `var(--zen-colors-tertiary, Canvas)` | List background |
-| `--wsd-hover-bg` | derived from the background | Hovered row background |
-
-After editing `chrome.css` in your profile, **toggle the mod off and on in Settings** to apply the change. Restarting Zen alone does not rebuild the mod stylesheet.
-
-For quicker experimenting, you can paste the CSS into `chrome/userChrome.css` instead and edit it live in the Browser Toolbox (Ctrl+Shift+Alt+I → Style Editor). Disable the mod while doing this so the rules don't apply twice.
+- **Sine:** remove it from **Settings → Sine Mods**.
+- **Classic:** remove it from **Settings → Zen Mods**. This deletes the mod's folder from your profile.
 
 ## License
 
