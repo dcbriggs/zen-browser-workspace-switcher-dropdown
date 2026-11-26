@@ -64,6 +64,8 @@ You can't publish new mods to the Zen Mods store right now, so this method insta
 - **Sine:** remove it from **Settings → Sine Mods**.
 - **Classic:** remove it from **Settings → Zen Mods**. This deletes the mod's folder from your profile.
 
+fasdfasdf
+
 ## License
 
 [MIT](LICENSE)
