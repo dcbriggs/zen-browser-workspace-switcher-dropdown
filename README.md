@@ -2,6 +2,16 @@
 
 A [Zen Browser](https://zen-browser.app) mod that replaces the cramped row of workspace icons at the bottom of the sidebar with a single active-space button that expands into a list on hover.
 
+<img width="267" height="232" alt="before-dropdown-mod" src="https://github.com/user-attachments/assets/1669a768-a4e9-4663-bdb3-d24f716d4676" />
+</br></br>
+
+<img width="239" height="87" alt="after-dropdown-mod-closed" src="https://github.com/user-attachments/assets/8f04da27-555e-4fe4-a22f-343515ff1cb9" />
+
+<img width="229" height="290" alt="after-dropddown-mod-open" src="https://github.com/user-attachments/assets/88cc013f-fe0f-4917-b354-7048cca06d39" />
+
+
+
+
 ## What it does
 
 - **Collapsed:** only the active workspace is shown, with its emoji and name.
@@ -9,6 +19,8 @@ A [Zen Browser](https://zen-browser.app) mod that replaces the cramped row of wo
 - **Scales with more spaces:** icons never shrink to fit, so it looks the same at 5 workspaces or 15.
 
 Zen normally shrinks the workspace icons once they run out of room, and past a certain point it hides inactive icons behind small dots until you hover each one. This mod replaces that behavior.
+
+
 
 ## Compatibility
 
